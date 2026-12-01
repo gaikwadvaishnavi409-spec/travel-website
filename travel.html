@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashmir Paradise | Discover Heaven on Earth</title>
+<meta name="description" content="Explore Kashmir with beautiful destinations, hotels, tour packages and custom trip planning.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#071b27;
+  --dark2:#0b2837;
+  --ice:#9beeff;
+  --blue:#28bde9;
+  --gold:#ffd88a;
+  --white:#fff;
+  --muted:#b8cbd3;
+  --glass:rgba(255,255,255,.09);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
+body {
+  font-family:'Outfit',sans-serif;
+  background:var(--dark);
+  color:white;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+img {width:100%;display:block;object-fit:cover}
+section {position:relative;padding:100px 7%}
+.container {max-width:1250px;margin:auto}
+.section-heading {text-align:center;margin-bottom:55px}
+.section-heading p {color:var(--ice);letter-spacing:4px;text-transform:uppercase;font-size:12px;margin-bottom:13px}
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,55px);
+  background:linear-gradient(90deg,#fff,#9beeff,#d8baff,#fff);
+  background-size:300%;
+  color:transparent;background-clip:text;
+  -webkit-background-clip:text;
+  animation:gradientFlow 8s linear infinite;
+}
+.section-heading span {display:block;color:var(--muted);margin-top:12px}
+
+/* INTRO SCREEN */
+#intro {
+  position:fixed;inset:0;z-index:10000;
+  background:radial-gradient(circle at center,#16465b,#06141d 75%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+#intro.hide {opacity:0;visibility:hidden}
+.intro-logo {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,8vw,75px);
+  animation:introZoom 1.5s ease both;
+}
+.intro-logo span {color:var(--ice)}
+.intro-line {width:160px;height:2px;background:#ffffff30;margin:25px;overflow:hidden}
+.intro-line:after {content:"";display:block;height:100%;width:100%;background:var(--ice);animation:loadingLine 1.7s ease}
+.intro-sub {letter-spacing:5px;color:#b9e9f7;font-size:11px;text-transform:uppercase}
+@keyframes introZoom {from{opacity:0;transform:scale(.65);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes loadingLine {from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
+/* BACKGROUND EFFECTS */
+#effects {position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.snow {
+  position:absolute;top:-20px;border-radius:50%;
+  background:#fff;opacity:.8;
+  box-shadow:0 0 5px #fff;
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall {
+  0%{transform:translate3d(0,-10px,0)}
+  50%{transform:translate3d(35px,55vh,0)}
+  100%{transform:translate3d(-20px,110vh,0)}
+}
+.star {
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:white;box-shadow:0 0 9px white,0 0 18px #70ddff;
+  animation:twinkle ease-in-out infinite alternate;
+}
+@keyframes twinkle {from{opacity:.15;transform:scale(.5)}to{opacity:1;transform:scale(1.8)}}
+.shooting-star {
+  position:absolute;width:140px;height:2px;
+  background:linear-gradient(90deg,transparent,white);
+  box-shadow:0 0 12px #9beeff;
+  transform:rotate(-35deg);
+  animation:shoot 1.5s linear forwards;
+}
+@keyframes shoot {
+  from{opacity:1;transform:translate(0,0) rotate(-35deg)}
+  to{opacity:0;transform:translate(-380px,250px) rotate(-35deg)}
+}
+.aurora {
+  position:absolute;inset:-35%;
+  background:
+   radial-gradient(ellipse at 20% 30%,#00ffbb35,transparent 40%),
+   radial-gradient(ellipse at 70% 20%,#a080ff35,transparent 40%),
+   radial-gradient(ellipse at 50% 65%,#00bfff2b,transparent 50%);
+  filter:blur(65px);
+  animation:auroraMove 17s ease-in-out infinite alternate;
+}
+@keyframes auroraMove {
+  0%{transform:translate(-5%,0) rotate(-8deg) scale(1)}
+  50%{transform:translate(5%,7%) rotate(8deg) scale(1.2)}
+  100%{transform:translate(-3%,-5%) rotate(-5deg) scale(1.1)}
+}
+.particle {
+  position:absolute;width:5px;height:5px;border-radius:50%;
+  background:#9beeff;box-shadow:0 0 12px #4adfff;
+  animation:particleFloat 9s ease-in-out infinite;
+}
+@keyframes particleFloat {
+  0%,100%{transform:translateY(0) translateX(0);opacity:.2}
+  50%{transform:translateY(-100px) translateX(35px);opacity:.9}
+}
+
+/* NAVIGATION */
+header {
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  padding:18px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(4,20,29,.65);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+  transition:.4s;
+}
+header.scrolled {padding:12px 7%;background:rgba(4,20,29,.94)}
+.logo {font-family:'Playfair Display',serif;font-size:25px;font-weight:bold}
+.logo span {color:var(--ice)}
+nav {display:flex;gap:27px;align-items:center}
+nav a {font-size:14px;color:#d7e7ed;position:relative}
+nav a:after {
+  content:"";position:absolute;bottom:-7px;left:0;width:0;height:2px;
+  background:var(--ice);box-shadow:0 0 8px var(--ice);transition:.35s;
+}
+nav a:hover:after {width:100%}
+.menu-btn {display:none;background:none;border:0;color:white;font-size:27px}
+
+/* HERO */
+.hero {
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:150px 8% 100px;
+  background:
+    linear-gradient(90deg,rgba(2,14,22,.82),rgba(2,14,22,.18)),
+    linear-gradient(0deg,#071b27,transparent 40%),
+    url('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=2200&q=90') center/cover;
+  position:relative;overflow:hidden;isolation:isolate;
+}
+.hero:before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 65%,#071b27);
+  pointer-events:none;
+}
+.hero-content {max-width:780px;position:relative;z-index:2;animation:heroEnter 1.6s ease both}
+.hero-tag {color:var(--ice);letter-spacing:5px;font-size:12px;margin-bottom:25px}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,100px);
+  line-height:1.08;margin-bottom:25px;
+  text-shadow:0 8px 35px #0008;
+}
+.hero h1 span {color:var(--ice)}
+.hero p {font-size:17px;color:#e1edf0;line-height:1.8;max-width:590px}
+.hero-actions {display:flex;gap:15px;flex-wrap:wrap;margin-top:35px}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 26px;border-radius:40px;border:1px solid #ffffff40;
+  font-weight:600;transition:.35s;position:relative;overflow:hidden;
+}
+.btn-primary {background:linear-gradient(120deg,#1e9fc8,#65dafa);color:#06212e;border:0}
+.btn-outline {background:#ffffff0d;backdrop-filter:blur(8px)}
+.btn:hover {transform:translateY(-5px) scale(1.04);box-shadow:0 0 28px #42dfff70}
+.btn:before {
+  content:"";position:absolute;top:0;left:-120%;height:100%;width:80%;
+  background:linear-gradient(90deg,transparent,#ffffff65,transparent);
+  transform:skewX(-20deg);transition:.6s;
+}
+.btn:hover:before {left:140%}
+.hero-bottom {position:absolute;bottom:35px;left:8%;color:#c3e9f2;letter-spacing:3px;font-size:11px;z-index:2}
+.hero-scroll {position:absolute;right:8%;bottom:30px;font-size:24px;animation:float 2s infinite}
+
+/* COMMON */
+@keyframes heroEnter {from{opacity:0;transform:translateY(60px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+@keyframes gradientFlow {to{background-position:300% center}}
+
+/* DESTINATIONS */
+.destinations {background:linear-gradient(180deg,#071b27,#0b2837)}
+.destination-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.destination-card {
+  position:relative;height:390px;overflow:hidden;border-radius:20px;
+  border:1px solid #ffffff20;transform-style:preserve-3d;
+  transition:box-shadow .4s,border-color .4s;
+  background:#102e3c;will-change:transform;
+}
+.destination-card img {
+  height:100%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.destination-card:hover img {transform:scale(1.17)}
+.destination-card:hover {box-shadow:0 25px 55px #00cfff38;border-color:#9beeff80}
+.destination-card:after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#061923 2%,transparent 75%);
+}
+.destination-info {position:absolute;bottom:25px;left:25px;z-index:2;transform:translateZ(35px)}
+.destination-info h3 {font-family:'Playfair Display',serif;font-size:29px}
+.destination-info p {color:#d6e9ee;margin:7px 0 15px}
+.destination-info button {
+  border:1px solid #ffffff80;background:#ffffff15;color:white;
+  padding:9px 18px;border-radius:25px;backdrop-filter:blur(8px);
+}
+.destination-info button:hover {background:#9beeff;color:#08212e}
+.extra-info {display:none;padding:20px;background:#123445;color:#d9edf4;line-height:1.7}
+.extra-info.open {display:block;animation:heroEnter .5s ease}
+
+/* ABOUT */
+.about {
+  background:linear-gradient(135deg,#0b2837,#102f40);
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.about-image {position:relative}
+.about-image img {height:480px;border-radius:24px;box-shadow:0 25px 60px #0007}
+.about-image:after {
+  content:"";position:absolute;inset:15px -15px -15px 15px;
+  border:1px solid #8be8ff65;border-radius:24px;z-index:-1;
+}
+.about-text .eyebrow {color:var(--ice);letter-spacing:4px;font-size:12px}
+.about-text h2 {font:700 clamp(35px,4vw,54px) 'Playfair Display';margin:18px 0}
+.about-text p {color:var(--muted);line-height:1.9;margin-bottom:17px}
+.features {display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:30px}
+.feature {background:#ffffff0b;padding:18px;border:1px solid #ffffff12;border-radius:13px}
+.feature strong {display:block;color:var(--ice);margin-bottom:5px}
+.feature small {color:#b7ccd4}
+
+/* PLANNER */
+.planner {background:linear-gradient(180deg,#071b27,#0c2d3e)}
+.planner-box {
+  max-width:850px;margin:auto;padding:35px;
+  background:#ffffff0b;border:1px solid #ffffff20;
+  border-radius:22px;backdrop-filter:blur(15px);
+  box-shadow:0 25px 70px #0003;
+}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field {display:flex;flex-direction:column;gap:9px}
+.field label {font-size:13px;color:#b9dbe5}
+.field input,.field select,.field textarea {
+  padding:14px;border-radius:10px;border:1px solid #ffffff25;
+  background:#0d2938;color:white;outline:none;width:100%;
+}
+.field option {background:#0d2938}
+.field input:focus,.field select:focus {border-color:var(--ice);box-shadow:0 0 12px #48d7ff30}
+.full {grid-column:1/-1}
+.check-list {display:flex;gap:10px;flex-wrap:wrap}
+.check-list label {background:#ffffff10;padding:9px 13px;border-radius:25px;font-size:13px}
+#planResult {display:none;margin-top:25px;padding:25px;background:#0b2e40;border-radius:15px;line-height:1.8}
+#planResult h3 {color:var(--ice);margin-bottom:12px}
+
+/* HOTELS */
+.hotels {background:#0b2837}
+.filters {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filter-btn {padding:10px 20px;border:1px solid #ffffff30;border-radius:30px;background:transparent;color:white}
+.filter-btn.active,.filter-btn:hover {background:var(--ice);color:#08212e}
+.hotel-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.hotel-card {background:#ffffff0b;border:1px solid #ffffff15;border-radius:17px;overflow:hidden;transition:.4s}
+.hotel-card:hover {transform:translateY(-10px);box-shadow:0 20px 45px #0005}
+.hotel-card img {height:210px;transition:transform 1s}
+.hotel-card:hover img {transform:scale(1.08)}
+.hotel-content {padding:20px}
+.hotel-content h3 {font-size:20px}
+.hotel-content p {color:var(--muted);margin:9px 0;line-height:1.5}
+.price {color:var(--gold);font-weight:700}
+.hotel-content a {display:inline-block;margin-top:14px;color:var(--ice);font-size:14px}
+.calculator {margin:45px auto 0;max-width:650px;padding:25px;background:#ffffff0a;border-radius:17px;text-align:center}
+.calculator input {padding:12px;border-radius:9px;border:1px solid #ffffff30;background:#0b2837;color:white;width:100px;margin:10px}
+#hotelTotal {color:var(--gold);font-size:27px;margin-top:15px}
+
+/* PACKAGES */
+.packages {background:linear-gradient(180deg,#0b2837,#071b27)}
+.package-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.package-card {background:#ffffff0b;border:1px solid #ffffff20;border-radius:20px;overflow:hidden;transition:.4s}
+.package-card:hover {transform:translateY(-12px);box-shadow:0 20px 45px #36d8ff22}
+.package-card img {height:220px;transition:transform 1s}
+.package-card:hover img {transform:scale(1.1)}
+.package-content {padding:24px}
+.package-content h3 {font:700 25px 'Playfair Display'}
+.package-content p {color:var(--muted);line-height:1.7;margin:13px 0}
+.package-content strong {color:var(--gold);font-size:20px}
+
+/* CONTACT */
+.contact {background:linear-gradient(135deg,#102f40,#061a26)}
+.contact-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:start}
+.contact-info h3 {font:700 35px 'Playfair Display';margin-bottom:20px}
+.contact-info p {color:var(--muted);line-height:1.8;margin-bottom:18px}
+.contact-form {padding:28px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:20px}
+.contact-form .field {margin-bottom:16px}
+.contact-form textarea {min-height:110px;resize:vertical}
+.contact-form button {width:100%;border:0}
+
+/* FOOTER */
+footer {padding:40px 7%;background:#04131c;text-align:center;color:#9db8c4}
+footer .logo {margin-bottom:12px}
+footer p {font-size:13px;line-height:1.8}
+
+/* FLOATING WHATSAPP */
+.whatsapp {
+  position:fixed;right:23px;bottom:23px;z-index:200;
+  width:58px;height:58px;border-radius:50%;
+  background:#20c96b;color:white;display:grid;place-items:center;
+  font-size:28px;box-shadow:0 0 0 0 #20c96b75;
+  animation:whatsPulse 2s infinite;
+}
+@keyframes whatsPulse {
+  0%{box-shadow:0 0 0 0 #20c96b80}
+  70%{box-shadow:0 0 0 18px #20c96b00}
+  100%{box-shadow:0 0 0 0 #20c96b00}
+}
+
+/* REVEAL ANIMATIONS */
+.reveal {opacity:0;transform:translateY(55px);filter:blur(5px);transition:opacity .9s,transform .9s,filter .9s}
+.reveal.show {opacity:1;transform:translateY(0);filter:blur(0)}
+.reveal-left {opacity:0;transform:translateX(-60px);transition:1s}
+.reveal-left.show {opacity:1;transform:translateX(0)}
+.reveal-right {opacity:0;transform:translateX(60px);transition:1s}
+.reveal-right.show {opacity:1;transform:translateX(0)}
+
+@media(max-width:950px) {
+  nav {gap:15px}
+  .destination-grid,.hotel-grid,.package-grid {grid-template-columns:repeat(2,1fr)}
+  .about {gap:35px}
+}
+@media(max-width:700px) {
+  header {padding:15px 5%}
+  .menu-btn {display:block}
+  nav {
+    display:none;position:absolute;top:100%;left:0;width:100%;
+    background:#061c28;padding:25px;flex-direction:column;
+    align-items:flex-start;border-top:1px solid #ffffff20;
+  }
+  nav.open {display:flex}
+  section {padding:75px 5%}
+  .hero {padding:140px 6% 100px;background-position:center}
+  .hero h1 {font-size:54px}
+  .destination-grid,.hotel-grid,.package-grid {grid-template-columns:1fr}
+  .destination-card {height:350px}
+  .about,.contact-grid {grid-template-columns:1fr}
+  .about-image img {height:320px}
+  .form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .planner-box {padding:22px}
+  .hero-bottom {left:6%}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal,.reveal-left,.reveal-right {opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-logo">KASHMIR <span>PARADISE</span></div>
+  <div class="intro-line"></div>
+  <div class="intro-sub">Heaven on Earth · Discover the Magic</div>
+</div>
+
+<!-- BACKGROUND ANIMATIONS -->
+<div id="effects">
+  <div class="aurora"></div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#home" class="logo">KASHMIR<span>✦</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#about">About</a>
+    <a href="#planner">Trip Planner</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#packages">Packages</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">✦ WELCOME TO PARADISE ✦</div>
+    <h1>Discover the<br><span>Magic of Kashmir</span></h1>
+    <p>Snow-covered mountains, peaceful lakes, beautiful valleys and unforgettable journeys. Experience the breathtaking beauty of heaven on Earth.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn btn-primary">Explore Kashmir ↗</a>
+      <a href="#planner" class="btn btn-outline">Plan Your Trip</a>
+    </div>
+  </div>
+  <div class="hero-bottom">01 — HEAVEN ON EARTH</div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p>Explore beautiful places</p>
+      <h2>Popular Destinations</h2>
+      <span>Every corner of Kashmir tells a beautiful story.</span>
+    </div>
+    <div class="destination-grid">
+
+      <article class="destination-card reveal">
+        <img src="https://images.unsplash.com/photo-1566837497312-7be4e7d8e9b4?auto=format&fit=crop&w=900&q=85" alt="Srinagar lake">
+        <div class="destination-info"><h3>Srinagar</h3><p>Dal Lake · Mughal Gardens</p><button onclick="toggleDetails('srinagar')">Discover More +</button></div>
+      </article>
+      <div class="extra-info" id="srinagar">Enjoy Dal Lake shikara rides, houseboats, Nishat Bagh, Shalimar Bagh and the beautiful old city.</div>
+
+      <article class="destination-card reveal">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Snowy mountains">
+        <div class="destination-info"><h3>Gulmarg</h3><p>Snow · Gondola · Skiing</p><button onclick="toggleDetails('gulmarg')">Discover More +</button></div>
+      </article>
+      <div class="extra-info" id="gulmarg">Visit the famous Gulmarg Gondola, enjoy skiing in winter and take in spectacular mountain views.</div>
+
+      <article class="destination-card reveal">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Mountain lake">
+        <div class="destination-info"><h3>Pahalgam</h3><p>Valleys · Rivers · Nature</p><button onclick="toggleDetails('pahalgam')">Discover More +</button></div>
+      </article>
+      <div class="extra-info" id="pahalgam">Explore Betaab Valley, Aru Valley, Lidder River and peaceful pine forests.</div>
+
+      <article class="destination-card reveal">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Snow mountains">
+        <div class="destination-info"><h3>Sonamarg</h3><p>Glaciers · Meadows</p><button onclick="toggleDetails('sonamarg')">Discover More +</button></div>
+      </article>
+      <div class="extra-info" id="sonamarg">Discover Thajiwas Glacier, alpine scenery and the spectacular mountain landscapes.</div>
+
+      <article class="destination-card reveal">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Green mountain valley">
+        <div class="destination-info"><h3>Doodhpathri</h3><p>Meadows · Green Valleys</p><button onclick="toggleDetails('doodhpathri')">Discover More +</button></div>
+      </article>
+      <div class="extra-info" id="doodhpathri">A peaceful meadow destination with streams, green slopes and beautiful mountain scenery.</div>
+
+      <article class="destination-card reveal">
+        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Forest landscape">
+        <div class="destination-info"><h3>Yusmarg</h3><p>Forests · Meadows</p><button onclick="toggleDetails('yusmarg')">Discover More +</button></div>
+      </article>
+      <div class="extra-info" id="yusmarg">Relax in quiet meadows surrounded by pine forests and mountain views.</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image reveal-left">
+    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1100&q=85" alt="Kashmir mountain scenery">
+  </div>
+  <div class="about-text reveal-right">
+    <div class="eyebrow">THE BEAUTY OF KASHMIR</div>
+    <h2>Where Nature Creates Magic</h2>
+    <p>Kashmir is a destination of extraordinary beauty. From the peaceful waters of Dal Lake to the snowy peaks of Gulmarg, every journey brings a new experience.</p>
+    <p>Discover local culture, warm hospitality, traditional cuisine, beautiful gardens and breathtaking landscapes.</p>
+    <div class="features">
+      <div class="feature"><strong>❄ Snow Adventures</strong><small>Winter experiences and skiing</small></div>
+      <div class="feature"><strong>🏞 Scenic Valleys</strong><small>Beautiful mountains and meadows</small></div>
+      <div class="feature"><strong>🛶 Lake Experiences</strong><small>Shikara rides and houseboats</small></div>
+      <div class="feature"><strong>❤️ Local Culture</strong><small>Food, crafts and hospitality</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIP PLANNER -->
+<section class="planner" id="planner">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p>Your dream holiday</p>
+      <h2>Plan Your Kashmir Trip</h2>
+      <span>Create a simple sample itinerary for your journey.</span>
+    </div>
+    <div class="planner-box reveal">
+      <form id="tripForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>Starting City</label>
+            <input id="startCity" placeholder="e.g. Mumbai" required>
+          </div>
+          <div class="field">
+            <label>Travel Date</label>
+            <input type="date" id="travelDate" required>
+          </div>
+          <div class="field">
+            <label>Number of Days</label>
+            <select id="days"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>10</option></select>
+          </div>
+          <div class="field">
+            <label>Number of Travellers</label>
+            <input type="number" id="travellers" min="1" max="30" value="2" required>
+          </div>
+          <div class="field full">
+            <label>Select Destinations</label>
+            <div class="check-list">
+              <label><input type="checkbox" name="place" value="Srinagar" checked> Srinagar</label>
+              <label><input type="checkbox" name="place" value="Gulmarg" checked> Gulmarg</label>
+              <label><input type="checkbox" name="place" value="Pahalgam"> Pahalgam</label>
+              <label><input type="checkbox" name="place" value="Sonamarg"> Sonamarg</label>
+              <label><input type="checkbox" name="place" value="Doodhpathri"> Doodhpathri</label>
+              <label><input type="checkbox" name="place" value="Yusmarg"> Yusmarg</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Travel Style</label>
+            <select id="style">
+              <option value="budget">Budget</option>
+              <option value="standard" selected>Comfort</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="field full">
+            <button class="btn btn-primary" type="submit">✨ Generate My Trip Plan</button>
+          </div>
+        </div>
+      </form>
+      <div id="planResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section class="hotels" id="hotels">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p>Stay in comfort</p>
+      <h2>Hotels & Stays</h2>
+      <span>Explore example accommodation options across Kashmir.</span>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterHotels('all',this)">All Hotels</button>
+      <button class="filter-btn" onclick="filterHotels('Srinagar',this)">Srinagar</button>
+      <button class="filter-btn" onclick="filterHotels('Gulmarg',this)">Gulmarg</button>
+      <button class="filter-btn" onclick="filterHotels('Pahalgam',this)">Pahalgam</button>
+    </div>
+    <div class="hotel-grid">
+      <article class="hotel-card" data-city="Srinagar">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=85" alt="Hotel">
+        <div class="hotel-content"><h3>New Green View</h3><p>Srinagar · Houseboat stay</p><p class="price">₹2,500 / night*</p><a href="https://www.booking.com/searchresults.html?ss=Srinagar" target="_blank" rel="noopener">Explore booking options ↗</a></div>
+      </article>
+      <article class="hotel-card" data-city="Srinagar">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=85" alt="Hotel resort">
+        <div class="hotel-content"><h3>The Kashmir</h3><p>Srinagar · City hotel</p><p class="price">₹3,500 / night*</p><a href="https://www.makemytrip.com/hotels/" target="_blank" rel="noopener">Explore booking options ↗</a></div>
+      </article>
+      <article class="hotel-card" data-city="Gulmarg">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=85" alt="Mountain resort">
+        <div class="hotel-content"><h3>Gulmarg Inn</h3><p>Gulmarg · Mountain stay</p><p class="price">₹4,000 / night*</p><a href="https://www.booking.com/searchresults.html?ss=Gulmarg" target="_blank" rel="noopener">Explore booking options ↗</a></div>
+      </article>
+      <article class="hotel-card" data-city="Pahalgam">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=85" alt="Resort">
+        <div class="hotel-content"><h3>Fifth Season</h3><p>Pahalgam · Valley stay</p><p class="price">₹3,000 / night*</p><a href="https://www.goibibo.com/hotels/" target="_blank" rel="noopener">Explore booking options ↗</a></div>
+      </article>
+      <article class="hotel-card" data-city="Pahalgam">
+        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=800&q=85" alt="Boutique hotel">
+        <div class="hotel-content"><h3>Little Silver</h3><p>Pahalgam · Boutique stay</p><p class="price">₹2,800 / night*</p><a href="https://www.agoda.com/" target="_blank" rel="noopener">Explore booking options ↗</a></div>
+      </article>
+      <article class="hotel-card" data-city="Srinagar">
+        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800&q=85" alt="Hotel building">
+        <div class="hotel-content"><h3>Red Bricks</h3><p>Srinagar · City stay</p><p class="price">₹2,200 / night*</p><a href="https://www.tripadvisor.in/" target="_blank" rel="noopener">Explore booking options ↗</a></div>
+      </article>
+    </div>
+    <div class="calculator">
+      <h3>🏨 Hotel Budget Calculator</h3>
+      <p style="color:#b8cbd3;margin:10px">Estimate your stay cost using an indicative nightly rate.</p>
+      <label>Nightly rate ₹ <input id="nightRate" type="number" value="3000" min="0"></label>
+      <label>Nights <input id="nightCount" type="number" value="3" min="1"></label>
+      <div id="hotelTotal">Estimated Total: ₹9,000</div>
+      <small style="color:#9eb7c2">*Illustrative rates, not live hotel quotes.</small>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p>Choose your experience</p>
+      <h2>Kashmir Tour Packages</h2>
+      <span>Example packages to inspire your next holiday.</span>
+    </div>
+    <div class="package-grid">
+      <article class="package-card reveal">
+        <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=85" alt="Kashmir">
+        <div class="package-content"><h3>Beautiful Kashmir</h3><p>4 Nights / 5 Days · Srinagar, Gulmarg and Pahalgam.</p><strong>From ₹14,999*</strong><p><a href="#contact" class="btn btn-outline">Enquire Now</a></p></div>
+      </article>
+      <article class="package-card reveal">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Snow adventure">
+        <div class="package-content"><h3>Snow Adventure</h3><p>5 Nights / 6 Days · Gulmarg, Srinagar and Sonamarg.</p><strong>From ₹19,999*</strong><p><a href="#contact" class="btn btn-outline">Enquire Now</a></p></div>
+      </article>
+      <article class="package-card reveal">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Valley">
+        <div class="package-content"><h3>Luxury Kashmir</h3><p>6 Nights / 7 Days · Premium stays and scenic experiences.</p><strong>From ₹29,999*</strong><p><a href="#contact" class="btn btn-outline">Enquire Now</a></p></div>
+      </article>
+    </div>
+    <p style="text-align:center;color:#9eb7c2;margin-top:25px;font-size:12px">*Illustrative per-person starting prices. Actual costs depend on dates, hotels, transport and availability.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-heading reveal">
+      <p>Let's plan together</p>
+      <h2>Start Your Kashmir Journey</h2>
+      <span>Tell us about your dream holiday.</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Your Kashmir Story Starts Here</h3>
+        <p>Looking for a family holiday, honeymoon, adventure trip or a relaxing getaway? Send an enquiry and prepare for an unforgettable journey.</p>
+        <p>✦ Custom travel plans</p>
+        <p>✦ Hotel and transport enquiries</p>
+        <p>✦ Family and group trips</p>
+        <p>✦ Local sightseeing suggestions</p>
+      </div>
+      <form class="contact-form reveal-right" id="contactForm">
+        <div class="field"><label>Your Name</label><input id="customerName" required placeholder="Enter your name"></div>
+        <div class="field"><label>Phone Number</label><input id="customerPhone" required type="tel" placeholder="Enter phone number"></div>
+        <div class="field"><label>Travel Destination</label><select id="customerDestination"><option>Srinagar</option><option>Gulmarg</option><option>Pahalgam</option><option>Sonamarg</option><option>Complete Kashmir Tour</option></select></div>
+        <div class="field"><label>Message</label><textarea id="customerMessage" placeholder="Tell us about your travel plans"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send WhatsApp Enquiry ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">KASHMIR<span>✦</span></div>
+  <p>Discover the magic of heaven on Earth.</p>
+  <p style="margin-top:12px">© 2026 Kashmir Paradise. All rights reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+
+<script>
+/* ==================================
+   CONFIGURATION
+================================== */
+
+// Replace this demo number with your WhatsApp number.
+// Include country code, without + or spaces.
+const WHATSAPP_NUMBER = "919999999999";
+
+/* INTRO SCREEN */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hide");
+  }, 1900);
+});
+
+/* NAVIGATION */
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+  nav.classList.toggle("open");
+  menuBtn.textContent = nav.classList.contains("open") ? "✕" : "☰";
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+window.addEventListener("scroll", () => {
+  document.getElementById("header").classList.toggle("scrolled", window.scrollY > 40);
+}, {passive:true});
+
+/* MOTION PREFERENCE */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* CREATE BACKGROUND EFFECTS */
+const effects = document.getElementById("effects");
+
+if (!reduceMotion) {
+  // Layered snowfall
+  for (let i = 0; i < 110; i++) {
+    const snow = document.createElement("span");
+    snow.className = "snow";
+    const size = 2 + Math.random() * 5;
+    snow.style.width = size + "px";
+    snow.style.height = size + "px";
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.opacity = .2 + Math.random() * .7;
+    snow.style.animationDuration = (7 + Math.random() * 15) + "s";
+    snow.style.animationDelay = (-Math.random() * 20) + "s";
+    effects.appendChild(snow);
+  }
+
+  // Starfield
+  for (let i = 0; i < 85; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDuration = (2 + Math.random() * 5) + "s";
+    star.style.animationDelay = (-Math.random() * 5) + "s";
+    effects.appendChild(star);
+  }
+
+  // Floating light particles
+  for (let i = 0; i < 22; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+    particle.style.animationDelay = (-Math.random() * 10) + "s";
+    effects.appendChild(particle);
+  }
+
+  // Occasional shooting stars
+  function shootingStar() {
+    if (document.hidden) return;
+    const star = document.createElement("span");
+    star.className = "shooting-star";
+    star.style.left = (25 + Math.random() * 90) + "%";
+    star.style.top = (Math.random() * 45) + "%";
+    effects.appendChild(star);
+    setTimeout(() => star.remove(), 1600);
+  }
+  setInterval(shootingStar, 3800);
+}
+
+/* DESTINATION DETAILS */
+function toggleDetails(id) {
+  const details = document.getElementById(id);
+  details.classList.toggle("open");
+}
+
+/* REVEAL ON SCROLL */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:.12});
+
+document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* 3D DESTINATION TILT */
+if (!reduceMotion && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  document.querySelectorAll(".destination-card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotateY = (x - .5) * 14;
+      const rotateX = (.5 - y) * 14;
+      card.style.transform =
+        `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+/* HERO PARALLAX */
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (reduceMotion || ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const hero = document.querySelector(".hero");
+    if (hero && window.innerWidth > 700) {
+      hero.style.backgroundPositionY = `${window.scrollY * .25}px`;
+    }
+    ticking = false;
+  });
+}, {passive:true});
+
+/* HOTEL FILTER */
+function filterHotels(city, button) {
+  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".hotel-card").forEach(card => {
+    card.style.display = city === "all" || card.dataset.city === city ? "" : "none";
+  });
+}
+
+/* HOTEL BUDGET CALCULATOR */
+function calculateHotel() {
+  const rate = Math.max(0, Number(document.getElementById("nightRate").value) || 0);
+  const nights = Math.max(1, Number(document.getElementById("nightCount").value) || 1);
+  document.getElementById("hotelTotal").textContent =
+    "Estimated Total: ₹" + (rate * nights).toLocaleString("en-IN");
+}
+document.getElementById("nightRate").addEventListener("input", calculateHotel);
+document.getElementById("nightCount").addEventListener("input", calculateHotel);
+
+/* TRIP PLANNER */
+document.getElementById("tripForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const city = document.getElementById("startCity").value.trim();
+  const date = document.getElementById("travelDate").value;
+  const days = Number(document.getElementById("days").value);
+  const people = Number(document.getElementById("travellers").value);
+  const style = document.getElementById("style").value;
+
+  const places = [...document.querySelectorAll('input[name="place"]:checked')]
+    .map(el => el.value);
+
+  if (!city || !date || people < 1 || people > 30 || places.length === 0) {
+    alert("Please complete the form and choose at least one destination.");
+    return;
+  }
+
+  const dailyRate = {budget:2200,standard:3800,luxury:7000}[style];
+  const estimated = dailyRate * days * people;
+  const result = document.getElementById("planResult");
+
+  let itinerary = "";
+  for (let day = 1; day <= days; day++) {
+    const place = places[(day - 1) % places.length];
+    itinerary += `<p><strong>Day ${day}:</strong> Explore ${place}, enjoy sightseeing, local food and scenic views.</p>`;
+  }
+
+  result.innerHTML = `
+    <h3>✨ Your Kashmir Trip Plan</h3>
+    <p><strong>Starting city:</strong> ${escapeHTML(city)}</p>
+    <p><strong>Travel date:</strong> ${escapeHTML(date)}</p>
+    <p><strong>Duration:</strong> ${days} days</p>
+    <p><strong>Travellers:</strong> ${people}</p>
+    <p><strong>Destinations:</strong> ${places.map(escapeHTML).join(", ")}</p>
+    <hr style="border-color:#ffffff25;margin:15px 0">
+    ${itinerary}
+    <p style="color:#ffd88a;margin-top:15px"><strong>Indicative trip budget: ₹${estimated.toLocaleString("en-IN")}</strong></p>
+    <small>Planning estimate only. This is not a live quote or optimized route. Transport to Kashmir, flights, activities and actual accommodation rates may change the total.</small>
+    <p style="margin-top:15px"><button class="btn btn-primary" onclick="sendPlanWhatsApp()">Send This Plan on WhatsApp ↗</button></p>
+  `;
+
+  result.style.display = "block";
+  result.scrollIntoView({behavior:reduceMotion ? "auto" : "smooth",block:"nearest"});
+
+  window.currentTrip = {
+    city,date,days,people,places,estimated
+  };
+});
+
+/* SAFE HTML TEXT */
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+/* SEND PLANNER RESULT */
+function sendPlanWhatsApp() {
+  if (!window.currentTrip) return;
+  const t = window.currentTrip;
+  const message =
+    `Hello! I am interested in a Kashmir trip.\n` +
+    `Starting city: ${t.city}\nDate: ${t.date}\n` +
+    `Duration: ${t.days} days\nTravellers: ${t.people}\n` +
+    `Destinations: ${t.places.join(", ")}\n` +
+    `Indicative budget: ₹${t.estimated.toLocaleString("en-IN")}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+}
+
+/* CONTACT WHATSAPP FORM */
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const destination = document.getElementById("customerDestination").value;
+  const message = document.getElementById("customerMessage").value.trim();
+
+  const text =
+    `Hello! I want to enquire about a Kashmir trip.\n` +
+    `Name: ${name}\nPhone: ${phone}\n` +
+    `Destination: ${destination}\nMessage: ${message}`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+});
+
+/* SET MINIMUM TRAVEL DATE TO TODAY */
+const dateInput = document.getElementById("travelDate");
+const today = new Date();
+const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split("T")[0];
+dateInput.min = localDate;
+
+/* UPDATE WHATSAPP LINK FROM CONFIG */
+document.querySelector(".whatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+</script>
+</body>
+</html>
